@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Your Account - Ruang Cukur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/rc-profile.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="rc-home.html" class="brand">Ruang Cukur</a>
+      <nav class="nav-links">
+        <a href="rc-home.html">Home</a>
+        <a href="rc-services.html">Services</a>
+        <a href="rc-booking.html">Booking</a>
+        <a href="rc-history.html" class="active">My Account</a>
+      </nav>
+      <a href="rc-profile.html" class="btn-dark-sm">My Profile &#8599;</a>
+    </div>
+  </header>
+
+  <section class="page-header container">
+    <div class="header-flex">
+      <div>
+        <h1 class="display-title">MANAGE YOUR ACCOUNT</h1>
+        <p class="subtitle">View your booking history and manage your profile data here &mdash; all in one place.</p>
+      </div>
+
+      <div class="tab-pill">
+        <a href="rc-history.html" class="tab-item">History</a>
+        <a href="rc-profile.html" class="tab-item active">Profile</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container profile-layout">
+    <div class="profile-sidebar">
+      <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300&q=80" alt="Foto Profil" class="avatar-lg">
+      <h2 id="cardNama">Eka Fajar</h2>
+      <p class="card-email" id="cardEmail">ekafajar@gmail.com</p>
+
+      <div class="mini-stats">
+        <div class="mini-box">
+          <strong>12</strong>
+          <span>Total bookings</span>
+        </div>
+        <div class="mini-box">
+          <strong>3</strong>
+          <span>Active bookings</span>
+        </div>
+      </div>
+
+      <button type="button" class="btn-white-full" onclick="bukaFormEdit()">Edit Profile</button>
+      <button type="button" class="btn-outline-full" onclick="keluarAkun()">Log Out</button>
+    </div>
+
+    <div class="profile-main">
+      <div class="info-card">
+        <div class="info-header">
+          <h3>PERSONAL INFO</h3>
+          <a href="#" class="edit-link" onclick="bukaFormEdit()">Edit</a>
+        </div>
+
+        <div id="tampilanProfil">
+          <div class="info-item">
+            <span class="info-label">EMAIL</span>
+            <p class="info-value" id="infoEmail">ekafajar@gmail.com</p>
+          </div>
+          <div class="info-item">
+            <span class="info-label">PHONE NUMBER</span>
+            <p class="info-value" id="infoTelepon">08383004202</p>
+          </div>
+          <div class="info-item">
+            <span class="info-label">DATE OF BIRTH</span>
+            <p class="info-value" id="infoTglLahir">3-9-2010</p>
+          </div>
+          <div class="info-item">
+            <span class="info-label">PASSWORD</span>
+            <p class="info-value">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;</p>
+          </div>
+        </div>
+
+        <div id="formEditBox" style="display: none;">
+          <div class="edit-group">
+            <label>Full Name</label>
+            <input type="text" id="editNama">
+          </div>
+          <div class="edit-group">
+            <label>Email</label>
+            <input type="email" id="editEmail">
+          </div>
+          <div class="edit-group">
+            <label>Phone Number</label>
+            <input type="text" id="editTelepon">
+          </div>
+          <div class="edit-group">
+            <label>Date of Birth</label>
+            <input type="text" id="editTglLahir">
+          </div>
+          <div class="edit-actions">
+            <button type="button" class="btn-save" onclick="simpanProfil()">Save Changes</button>
+            <button type="button" class="btn-cancel" onclick="tutupFormEdit()">Cancel</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="next-card">
+        <div>
+          <span class="info-label">NEXT APPOINTMENT</span>
+          <h4>Men's Haircut &ndash; Regular</h4>
+          <p>Today &middot; 10.00 &middot; with Erlan</p>
+        </div>
+        <a href="rc-history.html" class="btn-dark-pill">View history &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <div class="footer-brand">Ruang Cukur</div>
+      <div class="footer-cols">
+        <div>
+          <div class="footer-line"></div>
+          <h4>Services</h4>
+          <p>Massage</p>
+          <p>Hairstylists</p>
+          <p>Animal Image</p>
+        </div>
+        <div>
+          <div class="footer-line"></div>
+          <h4>Contact</h4>
+          <p>info@cutzz.com</p>
+          <p>8502 Preston Rd, Inglewood</p>
+          <p>(888) 201-8727</p>
+        </div>
+        <div>
+          <div class="footer-line"></div>
+          <h4>Working Hours</h4>
+          <p>Monday–Friday: 9AM – 5PM</p>
+          <p>Saturday: 10AM – 6PM</p>
+          <p>Sunday: Closed</p>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>Copyright By Ruang Cukur</span>
+      <span>Terms &amp; Conditions &nbsp;|&nbsp; Privacy Policy</span>
+    </div>
+  </footer>
+
+  <script src="js/rc-profile.js"></script>
+</body>
+</html>

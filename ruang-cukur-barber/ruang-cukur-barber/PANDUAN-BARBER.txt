@@ -1,0 +1,25 @@
+============================================================
+PANEL BARBER: RUANG CUKUR
+Susunan Folder & Halaman
+============================================================
+
+1. STRUKTUR FOLDER
+ruang-cukur-barber/
+├── barber-dashboard.html   -> Halaman 1: Dashboard Barber (Jadwal & Antrian)
+├── barber-profil.html      -> Halaman 2: Profil Barber (Data Profil & Jadwal Kerja)
+├── css/
+│   ├── barber-dashboard.css
+│   └── barber-profil.css
+└── js/
+    ├── barber-dashboard.js
+    └── barber-profil.js
+
+2. FITUR INTERAKTIF YANG TERSEDIA
+- Dashboard Barber:
+  * Switcher tab "Jadwal hari ini" dan "Antrian (5)" yang dapat diklik.
+  * Tombol "✓ Tandai selesai" pada setiap kartu pelanggan yang otomatis memperbarui
+    jumlah Selesai & Berjalan serta menandai pesanan sebagai selesai.
+- Profil Barber:
+  * Form Data Profil (Nama Lengkap, Nomor Telepon, Email, Spesialisasi) yang dapat
+    diedit dan disimpan langsung (otomatis memperbarui banner & localStorage).
+  * Tombol "Edit" untuk fokus ke form dan modal "Ubah Kata Sandi".

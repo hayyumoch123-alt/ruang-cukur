@@ -1,0 +1,297 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: #111111;
+  background-color: #ffffff;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  max-width: 1360px;
+  width: 94%;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.navbar {
+  padding: 22px 0;
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 22px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 32px;
+  font-size: 14px;
+  color: #555555;
+}
+
+.nav-links a.active {
+  color: #111111;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.profile-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #111111;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-wrapper {
+  max-width: 720px;
+  padding: 24px 16px 80px;
+}
+
+.success-banner {
+  background-color: #0d0d0d;
+  color: #ffffff;
+  border-radius: 26px;
+  padding: 40px 84px 40px 40px;
+  position: relative;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.check-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  color: #111111;
+  font-size: 24px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+.status-pill {
+  display: inline-block;
+  border: 1px solid #3f3f46;
+  border-radius: 99px;
+  padding: 5px 14px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #d4d4d8;
+  margin-bottom: 12px;
+}
+
+.display-title {
+  font-family: 'Anton', sans-serif;
+  font-size: 58px;
+  line-height: 0.98;
+  margin-bottom: 12px;
+}
+
+.banner-sub {
+  font-size: 13px;
+  color: #a3a3a3;
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+.booking-code-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #1a1a1a;
+  border: 1px solid #2e2e2e;
+  padding: 10px 18px;
+  border-radius: 12px;
+}
+
+.booking-code-box span {
+  font-size: 11px;
+  color: #9ca3af;
+  font-weight: 600;
+}
+
+.booking-code-box strong {
+  font-family: 'Anton', sans-serif;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: #ffffff;
+}
+
+.banner-stripes {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    #0d0d0d,
+    #0d0d0d 12px,
+    #ffffff 12px,
+    #ffffff 24px
+  );
+}
+
+.receipt-card {
+  border: 1px solid #111111;
+  border-radius: 26px;
+  padding: 34px 36px;
+  background-color: #ffffff;
+}
+
+.receipt-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e5e5e5;
+  margin-bottom: 6px;
+}
+
+.receipt-top h2 {
+  font-family: 'Anton', sans-serif;
+  font-size: 32px;
+}
+
+.paid-tag {
+  background-color: #111111;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 99px;
+  letter-spacing: 0.5px;
+}
+
+.receipt-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-bottom: 1px solid #e5e5e5;
+  font-size: 13px;
+}
+
+.receipt-row span {
+  color: #6b7280;
+}
+
+.receipt-row strong {
+  font-weight: 600;
+  text-align: right;
+}
+
+.receipt-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0 26px;
+}
+
+.receipt-total span {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.receipt-total strong {
+  font-family: 'Anton', sans-serif;
+  font-size: 36px;
+}
+
+.receipt-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.btn-dark-full {
+  background-color: #111111;
+  color: #ffffff;
+  padding: 15px 20px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.btn-outline-full {
+  background-color: #ffffff;
+  color: #111111;
+  border: 1px solid #111111;
+  padding: 15px 20px;
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.footer {
+  background-color: #0d0d0d;
+  color: #ffffff;
+  padding: 64px 0 32px;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 48px;
+}
+
+.footer-brand {
+  font-size: 40px;
+  font-weight: 700;
+}
+
+.footer-cols {
+  display: flex;
+  gap: 64px;
+}
+
+.footer-line {
+  width: 24px;
+  height: 2px;
+  background-color: #ffffff;
+  margin-bottom: 14px;
+}
+
+.footer-cols h4 {
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.footer-cols p {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-bottom: 8px;
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: #6b7280;
+  padding-top: 24px;
+  border-top: 1px solid #262626;
+}

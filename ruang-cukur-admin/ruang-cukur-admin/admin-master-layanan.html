@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruang Cukur Admin – Master Layanan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin-master.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a href="admin-dashboard.html" class="brand-row">
+          <span class="brand-name">Ruang Cukur</span>
+          <span class="badge-admin">ADMIN</span>
+        </a>
+
+        <div class="menu-label">MENU UTAMA</div>
+        <nav class="side-nav">
+          <a href="admin-dashboard.html" class="nav-item">
+            <span class="nav-icon">&#9638;</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="admin-pelanggan.html" class="nav-item">
+            <span class="nav-icon">&#128100;</span>
+            <span>Pelanggan</span>
+          </a>
+          <a href="admin-master-laporan.html" class="nav-item active">
+            <span class="nav-icon">&#128197;</span>
+            <span>Master &amp; Laporan</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-user">
+        <div class="avatar-circle light">RC</div>
+        <div>
+          <div class="user-title">Admin Ruang Cukur</div>
+          <div class="user-email">admin@ruangcukur.com</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="search-box">
+          <span class="search-icon">&#128269;</span>
+          <input type="text" placeholder="Cari pelanggan, booking, atau barber...">
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="icon-btn" title="Notifikasi">&#128276;</button>
+          <div class="top-profile">
+            <div class="avatar-circle dark">RC</div>
+            <div>
+              <div class="top-name">Admin Ruang Cukur</div>
+              <div class="top-role">Owner</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>Master &amp; Laporan</h1>
+            <p>Kelola barber, layanan, dan laporan Ruang Cukur</p>
+          </div>
+        </div>
+
+        <!-- SUB TAB NAVIGASI -->
+        <div class="sub-tabs">
+          <a href="admin-master-barber.html" class="sub-tab">Barber</a>
+          <a href="admin-master-layanan.html" class="sub-tab active">Layanan</a>
+          <a href="admin-master-laporan.html" class="sub-tab">Laporan</a>
+        </div>
+
+        <!-- KONTEN MASTER LAYANAN -->
+        <div class="split-content">
+          <div class="service-cards-stack" id="wadahKategoriLayanan"></div>
+
+          <div class="card-panel form-side-card">
+            <h3>Tambah layanan baru</h3>
+            <p class="form-sub">Tambahkan layanan atau paket baru ke daftar harga.</p>
+
+            <div class="form-group">
+              <label>Nama layanan</label>
+              <input type="text" id="inputNamaLayanan" placeholder="Contoh: Men's Haircut">
+            </div>
+
+            <div class="form-group">
+              <label>Keahlian</label>
+              <input type="text" id="inputPaketLayanan" placeholder="Contoh: Fade & pompadour">
+            </div>
+
+            <div class="form-group">
+              <label>Harga</label>
+              <input type="text" id="inputHargaLayanan" placeholder="Contoh: Rp 50.000">
+            </div>
+
+            <button type="button" class="btn-dark-full" onclick="tambahLayananBaru()">+ Tambah layanan</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/admin-master-layanan.js"></script>
+</body>
+</html>

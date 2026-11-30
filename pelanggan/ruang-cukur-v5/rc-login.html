@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Ruang Cukur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/rc-login.css">
+</head>
+<body>
+
+  <div class="split-layout">
+    <div class="left-panel">
+      <div class="brand-white">Ruang Cukur</div>
+
+      <div class="left-middle">
+        <h1 class="big-heading">LOOK SHARP.<br>FEEL SHARPER.</h1>
+        <p class="left-desc">
+          Sign in to book your chair, pick your barber and keep every fresh cut on record.
+        </p>
+      </div>
+
+      <div></div>
+    </div>
+
+    <div class="barber-divider"></div>
+
+    <div class="right-panel">
+      <div class="form-box">
+        <a href="rc-home.html" class="back-link">&larr; Back to home</a>
+        <h2 class="form-title">WELCOME BACK</h2>
+        <p class="form-sub">Good to see you again. Log in to continue.</p>
+
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="loginEmail" placeholder="you@email.com">
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <div class="pass-wrapper">
+            <input type="password" id="loginPassword" placeholder="........">
+            <button type="button" class="btn-show" id="toggleLoginPass" onclick="togglePasswordLogin()">Show</button>
+          </div>
+        </div>
+
+        <div class="remember-row">
+          <label class="checkbox-row">
+            <input type="checkbox" id="ingatSaya">
+            <span>Remember me</span>
+          </label>
+          <a href="#" class="forgot-link" onclick="lupaPassword()">Forgot password?</a>
+        </div>
+
+        <button type="button" class="btn-submit" onclick="prosesLogin()">Log In</button>
+
+        <div class="divider-or"><span>or</span></div>
+
+        <button type="button" class="btn-google" onclick="loginGoogle()">Continue with Google</button>
+
+        <p class="bottom-text">
+          New to Ruang Cukur? <a href="rc-register.html"><strong>Create account</strong></a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/rc-login.js"></script>
+</body>
+</html>

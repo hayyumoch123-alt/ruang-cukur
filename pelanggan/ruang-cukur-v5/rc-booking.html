@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking - Ruang Cukur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/rc-booking.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="rc-home.html" class="brand">Ruang Cukur</a>
+      <nav class="nav-links">
+        <a href="rc-home.html">Home</a>
+        <a href="rc-services.html">Services</a>
+        <a href="rc-booking.html" class="active">Booking</a>
+        <a href="rc-history.html">My Account</a>
+      </nav>
+      <a href="rc-profile.html" class="profile-icon" title="My Profile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M5 20c0-3.8 3.1-7 7-7s7 3.2 7 7"></path>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <section class="page-header container">
+    <h1 class="display-title">LET'S START BOOKING</h1>
+    <p class="subtitle">Pick your favorite barber and set your schedule &mdash; it only takes a few clicks.</p>
+  </section>
+
+  <section class="container booking-layout">
+    <div class="booking-left">
+      <div class="step-heading">
+        <span class="step-badge">1</span>
+        <h3>Choose Barber</h3>
+      </div>
+
+      <div class="barber-select-card selected" id="barber-Rizky" onclick="pilihBarber('Rizky')">
+        <div class="barber-info-left">
+          <img src="images barber1.png" alt="Rizky">
+          <div>
+            <h4>Rizky</h4>
+            <p>Skin fade &amp; classic cuts specialist</p>
+          </div>
+        </div>
+        <div class="radio-circle active" id="check-Rizky">&#10003;</div>
+      </div>
+
+      <div class="barber-select-card" id="barber-Dimas" onclick="pilihBarber('Dimas')">
+        <div class="barber-info-left">
+          <img src="images barber2.png" alt="Dimas">
+          <div>
+            <h4>Dimas</h4>
+            <p>Skin fade &amp; classic cuts specialist</p>
+          </div>
+        </div>
+        <div class="radio-circle" id="check-Dimas"></div>
+      </div>
+
+      <div class="step-heading">
+        <span class="step-badge">2</span>
+        <h3>Choose Date</h3>
+      </div>
+
+      <div class="date-row">
+        <button type="button" class="date-btn active" id="tgl-0" onclick="pilihTanggal(0, '20 Sep')">
+          <strong>Today</strong>
+          <span>20 September</span>
+        </button>
+        <button type="button" class="date-btn" id="tgl-1" onclick="pilihTanggal(1, '21 Sep')">
+          <strong>Tomorrow</strong>
+          <span>21 September</span>
+        </button>
+        <button type="button" class="date-btn" id="tgl-2" onclick="pilihTanggal(2, '22 Sep')">
+          <strong>Day after</strong>
+          <span>22 September</span>
+        </button>
+        <div class="custom-date-box">
+          <span>Pick another date</span>
+          <input type="date" id="customTanggal" onchange="pilihTanggalKalender()">
+        </div>
+      </div>
+
+      <div class="step-heading">
+        <span class="step-badge">3</span>
+        <h3>Available Time Slots</h3>
+      </div>
+
+      <div class="time-grid" id="slotJamContainer"></div>
+    </div>
+
+    <div class="booking-right">
+      <div class="summary-card">
+        <h2 class="summary-title">SUMMARY</h2>
+
+        <div class="summary-row">
+          <span>Barber</span>
+          <strong id="sumBarber">Rizky</strong>
+        </div>
+        <div class="summary-row">
+          <span>Service</span>
+          <strong id="sumService">Regular</strong>
+        </div>
+        <div class="summary-row">
+          <span>Date</span>
+          <strong id="sumDate">20 Sep</strong>
+        </div>
+        <div class="summary-row">
+          <span>Time</span>
+          <strong id="sumTime">10.00</strong>
+        </div>
+
+        <div class="summary-total">
+          <span>Total</span>
+          <strong id="sumTotal">Rp 40.000</strong>
+        </div>
+
+        <button type="button" class="btn-confirm" onclick="konfirmasiBooking()">Confirm Booking</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <div class="footer-brand">Ruang Cukur</div>
+      <div class="footer-cols">
+        <div>
+          <div class="footer-line"></div>
+          <h4>Services</h4>
+          <p>Massage</p>
+          <p>Hairstylists</p>
+          <p>Animal Image</p>
+        </div>
+        <div>
+          <div class="footer-line"></div>
+          <h4>Contact</h4>
+          <p>info@cutzz.com</p>
+          <p>8502 Preston Rd, Inglewood</p>
+          <p>(888) 201-8727</p>
+        </div>
+        <div>
+          <div class="footer-line"></div>
+          <h4>Working Hours</h4>
+          <p>Monday–Friday: 9AM – 5PM</p>
+          <p>Saturday: 10AM – 6PM</p>
+          <p>Sunday: Closed</p>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>Copyright By Ruang Cukur</span>
+      <span>Terms &amp; Conditions &nbsp;|&nbsp; Privacy Policy</span>
+    </div>
+  </footer>
+
+  <script src="js/rc-booking.js"></script>
+</body>
+</html>

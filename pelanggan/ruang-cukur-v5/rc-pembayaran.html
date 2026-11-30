@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Complete Payment - Ruang Cukur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/rc-pembayaran.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="rc-home.html" class="brand">Ruang Cukur</a>
+      <nav class="nav-links">
+        <a href="rc-home.html">Home</a>
+        <a href="rc-services.html">Services</a>
+        <a href="rc-booking.html" class="active">Booking</a>
+        <a href="rc-history.html">My Account</a>
+      </nav>
+      <a href="rc-profile.html" class="profile-icon" title="My Profile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M5 20c0-3.8 3.1-7 7-7s7 3.2 7 7"></path>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <section class="page-header container">
+    <h1 class="display-title">COMPLETE PAYMENT</h1>
+    <p class="subtitle">Choose a payment method and fill in your details to confirm your booking.</p>
+  </section>
+
+  <section class="container payment-layout">
+    <div class="payment-left">
+      <div class="step-heading">
+        <span class="step-badge">1</span>
+        <h3>Payment Method</h3>
+      </div>
+
+      <div class="method-card selected" id="metode-0" onclick="pilihMetode(0, 'QRIS')">
+        <div class="method-left">
+          <div class="method-icon">&#9638;</div>
+          <div>
+            <h4>QRIS</h4>
+            <p>Scan the code with any e-wallet or mobile banking app</p>
+          </div>
+        </div>
+        <div class="radio-circle active" id="radio-0">&#10003;</div>
+      </div>
+
+      <div class="method-card" id="metode-1" onclick="pilihMetode(1, 'Bank Transfer')">
+        <div class="method-left">
+          <div class="method-icon">&#127974;</div>
+          <div>
+            <h4>Bank Transfer</h4>
+            <p>Pay via virtual account from your bank</p>
+          </div>
+        </div>
+        <div class="radio-circle" id="radio-1"></div>
+      </div>
+
+      <div class="method-card" id="metode-2" onclick="pilihMetode(2, 'E-Wallet')">
+        <div class="method-left">
+          <div class="method-icon">&#128179;</div>
+          <div>
+            <h4>E-Wallet</h4>
+            <p>Pay directly from your e-wallet balance</p>
+          </div>
+        </div>
+        <div class="radio-circle" id="radio-2"></div>
+      </div>
+
+      <div class="method-card" id="metode-3" onclick="pilihMetode(3, 'Pay at Barbershop')">
+        <div class="method-left">
+          <div class="method-icon">&#128181;</div>
+          <div>
+            <h4>Pay at Barbershop</h4>
+            <p>Pay in cash at the counter after your haircut</p>
+          </div>
+        </div>
+        <div class="radio-circle" id="radio-3"></div>
+      </div>
+
+      <div class="step-heading">
+        <span class="step-badge">2</span>
+        <h3>Your Details</h3>
+      </div>
+
+      <div class="details-row">
+        <div class="input-group">
+          <label>Full Name</label>
+          <input type="text" id="payNama" placeholder="e.g. Budi Santoso">
+        </div>
+        <div class="input-group">
+          <label>Phone Number</label>
+          <input type="text" id="payTelepon" placeholder="e.g. 0812 3456 7890">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Email (optional)</label>
+        <input type="email" id="payEmail" placeholder="you@example.com">
+      </div>
+    </div>
+
+    <div class="payment-right">
+      <h2 class="summary-title">SUMMARY</h2>
+      <div class="summary-card">
+        <div class="summary-row">
+          <span>Barber</span>
+          <strong id="payBarber">Rizky</strong>
+        </div>
+        <div class="summary-row">
+          <span>Service</span>
+          <strong id="payService">Regular</strong>
+        </div>
+        <div class="summary-row">
+          <span>Date</span>
+          <strong id="payDate">20 Sep</strong>
+        </div>
+        <div class="summary-row">
+          <span>Time</span>
+          <strong id="payTime">10.00</strong>
+        </div>
+        <div class="summary-row">
+          <span>Payment</span>
+          <strong id="sumPayment">QRIS</strong>
+        </div>
+
+        <div class="summary-total">
+          <span>Total</span>
+          <strong id="payTotal">Rp 40.000</strong>
+        </div>
+
+        <button type="button" class="btn-pay" onclick="prosesBayar()">Pay Now</button>
+      </div>
+      <p class="terms-note">By paying, you agree to our Terms &amp; Conditions.</p>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <div class="footer-brand">Ruang Cukur</div>
+      <div class="footer-cols">
+        <div>
+          <div class="footer-line"></div>
+          <h4>Services</h4>
+          <p>Massage</p>
+          <p>Hairstylists</p>
+          <p>Animal Image</p>
+        </div>
+        <div>
+          <div class="footer-line"></div>
+          <h4>Contact</h4>
+          <p>info@cutzz.com</p>
+          <p>8502 Preston Rd, Inglewood</p>
+          <p>(888) 201-8727</p>
+        </div>
+        <div>
+          <div class="footer-line"></div>
+          <h4>Working Hours</h4>
+          <p>Monday–Friday: 9AM – 5PM</p>
+          <p>Saturday: 10AM – 6PM</p>
+          <p>Sunday: Closed</p>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>Copyright By Ruang Cukur</span>
+      <span>Terms &amp; Conditions &nbsp;|&nbsp; Privacy Policy</span>
+    </div>
+  </footer>
+
+  <script src="js/rc-pembayaran.js"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+============================================================
+PANEL ADMIN: RUANG CUKUR (ADMIN PRO)
+Susunan Folder & Halaman
+============================================================
+
+1. STRUKTUR FOLDER
+ruang-cukur-admin/
+├── admin-dashboard.html        -> Halaman 1: Dashboard Ringkasan Aktivitas
+├── admin-pelanggan.html        -> Halaman 2: Manajemen Pelanggan
+├── admin-master-barber.html    -> Halaman 3: Master & Laporan (Tab Barber)
+├── admin-master-layanan.html   -> Halaman 4: Master & Laporan (Tab Layanan)
+├── admin-master-laporan.html   -> Halaman 5: Master & Laporan (Tab Laporan)
+├── css/                        -> Folder CSS per halaman
+└── js/                         -> Folder JavaScript interaktif per halaman
+
+2. FITUR INTERAKTIF YANG TERSEDIA
+- Semua merek "Cutzz" sudah diubah menjadi "Ruang Cukur" (Admin Ruang Cukur / admin@ruangcukur.com).
+- Dashboard: Konfirmasi / Batalkan booking menunggu konfirmasi, ganti filter 7 hari / 30 hari, dan tambah booking baru.
+- Pelanggan: Pencarian nama/telepon, filter tab (Semua / Aktif / Riwayat), klik Edit untuk mengubah & menyimpan data pelanggan di panel kanan, hapus pelanggan, serta tambah pelanggan baru.
+- Master Barber: Tambah barber baru, ubah status (Tersedia / Cuti tahunan) atau edit profil barber.
+- Master Layanan: Tambah paket layanan baru ke Men's Haircut atau Men's Smoothing, serta edit harga paket.
+- Master Laporan: Filter Hari ini / Minggu ini / Bulan ini dengan update angka & grafik otomatis, serta tombol Unduh laporan.

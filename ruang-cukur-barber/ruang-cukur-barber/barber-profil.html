@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruang Cukur Barber – Profil Barber</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/barber-profil.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand-group">
+        <a href="barber-dashboard.html" class="brand">Ruang Cukur</a>
+        <span class="role-badge">BARBER</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="barber-dashboard.html">Dashboard</a>
+        <a href="barber-dashboard.html">Pelanggan</a>
+        <a href="barber-profil.html" class="active">Profil Barber</a>
+      </nav>
+
+      <a href="barber-profil.html" class="btn-profile-pill">My Profile &rarr;</a>
+    </div>
+  </header>
+
+  <main class="container main-section">
+    <div class="header-row">
+      <div>
+        <h1 class="display-title">PROFIL BARBER</h1>
+        <p class="subtitle">Lihat dan atur data profil kamu di sini &mdash; semua dalam satu ruang.</p>
+      </div>
+
+      <div class="tab-switcher">
+        <a href="barber-dashboard.html" class="tab-btn">Dashboard</a>
+        <a href="barber-profil.html" class="tab-btn active">Profil</a>
+      </div>
+    </div>
+
+    <!-- HERO BANNER HITAM PROFIL -->
+    <section class="hero-profile-banner">
+      <div class="hero-left">
+        <img src="https://images.unsplash.com/photo-1583195764036-6dc248ac07d9?w=300&q=80" alt="Rizky Pratama" class="barber-avatar">
+
+        <div>
+          <div class="hero-kicker">BARBER &middot; RUANG CUKUR</div>
+          <h2 class="hero-name" id="bannerNama">RIZKY PRATAMA</h2>
+          <div class="hero-meta">
+            <span class="star">&#9733;</span> 4.9 rating &middot; <span id="bannerSpesialisasi">Skin fade &amp; classic cuts</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="mini-stat-box">
+          <strong>12</strong>
+          <span>Total</span>
+        </div>
+        <div class="mini-stat-box">
+          <strong>8</strong>
+          <span>Selesai</span>
+        </div>
+        <div class="mini-stat-box">
+          <strong>1</strong>
+          <span>Berjalan</span>
+        </div>
+      </div>
+
+      <div class="banner-stripes"></div>
+    </section>
+
+    <!-- KONTEN BAWAH: DATA PROFIL & JADWAL KERJA -->
+    <section class="bottom-grid">
+      <div class="data-card">
+        <div class="card-head">
+          <h3>DATA PROFIL</h3>
+          <button type="button" class="btn-edit-link" onclick="fokusEditProfil()">Edit</button>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label>NAMA LENGKAP</label>
+            <input type="text" id="inputNama" value="Rizky Pratama">
+          </div>
+
+          <div class="form-group">
+            <label>NOMOR TELEPON</label>
+            <input type="text" id="inputTelepon" value="+62 812 3456 7890">
+          </div>
+
+          <div class="form-group">
+            <label>EMAIL</label>
+            <input type="email" id="inputEmail" value="rizky@ruangcukur.com">
+          </div>
+
+          <div class="form-group">
+            <label>SPESIALISASI</label>
+            <input type="text" id="inputSpesialisasi" value="Skin fade &amp; classic cuts">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>TENTANG SAYA</label>
+          <div class="about-box" contenteditable="true" id="tentangSayaBox">
+            <p>&mdash; 5 tahun pengalaman sebagai barber profesional.</p>
+            <p>&mdash; Ahli low fade, mid fade, taper, undercut dan potongan klasik.</p>
+            <p>&mdash; Selalu mengutamakan presisi dan kepuasan pelanggan.</p>
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="button" class="btn-dark" onclick="simpanProfilBarber()">Simpan Profil</button>
+          <button type="button" class="btn-outline" onclick="bukaModalSandi()">Ubah Kata Sandi</button>
+        </div>
+      </div>
+
+      <div class="schedule-card-side">
+        <h3>JADWAL KERJA</h3>
+
+        <div class="work-row">
+          <span>Senin &ndash; Jumat</span>
+          <strong>09.00 &ndash; 17.00</strong>
+        </div>
+
+        <div class="work-row">
+          <span>Sabtu</span>
+          <strong>10.00 &ndash; 18.00</strong>
+        </div>
+
+        <div class="work-row">
+          <span>Minggu</span>
+          <span class="libur-text">Libur</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL UBAH KATA SANDI -->
+  <div class="modal-overlay" id="modalSandi" onclick="tutupModalLuar(event)">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>UBAH KATA SANDI</h3>
+        <button type="button" class="btn-close" onclick="tutupModalSandi()">&times;</button>
+      </div>
+      <div class="form-group">
+        <label>KATA SANDI LAMA</label>
+        <input type="password" id="sandiLama" placeholder="••••••••">
+      </div>
+      <div class="form-group">
+        <label>KATA SANDI BARU</label>
+        <input type="password" id="sandiBaru" placeholder="Minimal 8 karakter">
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-dark" onclick="simpanKataSandi()">Simpan Kata Sandi</button>
+        <button type="button" class="btn-outline" onclick="tutupModalSandi()">Batal</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <span><strong>Ruang Cukur</strong> &middot; Panel Barber</span>
+      <span class="footer-right">Copyright By Ruang Cukur</span>
+    </div>
+  </footer>
+
+  <script src="js/barber-profil.js"></script>
+</body>
+</html>

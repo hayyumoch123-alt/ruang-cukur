@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - Ruang Cukur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/rc-register.css">
+</head>
+<body>
+
+  <div class="split-layout">
+    <div class="left-panel">
+      <div class="brand-white">Ruang Cukur</div>
+
+      <div class="left-middle">
+        <h1 class="big-heading">YOUR CHAIR<br>IS WAITING.</h1>
+        <p class="left-desc">
+          Create your free account and book your next cut in three simple steps.
+        </p>
+      </div>
+
+      <div class="left-steps">
+        <div class="step-item">
+          <span class="num">01</span>
+          <span>Choose your service</span>
+        </div>
+        <div class="step-item">
+          <span class="num">02</span>
+          <span>Pick your barber</span>
+        </div>
+        <div class="step-item">
+          <span class="num">03</span>
+          <span>Lock your time</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="barber-divider"></div>
+
+    <div class="right-panel">
+      <div class="form-box">
+        <a href="rc-home.html" class="back-link">&larr; Back to home</a>
+        <h2 class="form-title">JOIN THE CREW</h2>
+        <p class="form-sub">Create your account in under a minute.</p>
+
+        <div class="input-group">
+          <label>Full name</label>
+          <input type="text" id="regNama" placeholder="Your name">
+        </div>
+
+        <div class="input-group">
+          <label>Phone number</label>
+          <input type="text" id="regTelepon" placeholder="+62 8xx xxxx xxxx">
+        </div>
+
+        <div class="input-group">
+          <label>Email</label>
+          <input type="email" id="regEmail" placeholder="you@email.com">
+        </div>
+
+        <div class="input-group">
+          <label>Password</label>
+          <div class="pass-wrapper">
+            <input type="password" id="regPassword" placeholder="At least 8 characters">
+            <button type="button" class="btn-show" id="toggleRegPass" onclick="togglePassword()">Show</button>
+          </div>
+        </div>
+
+        <label class="checkbox-row">
+          <input type="checkbox" id="regSetuju">
+          <span>I agree to the <strong>Terms &amp; Privacy Policy</strong></span>
+        </label>
+
+        <button type="button" class="btn-submit" onclick="prosesRegister()">Create Account</button>
+
+        <div class="divider-or"><span>or</span></div>
+
+        <button type="button" class="btn-google" onclick="daftarGoogle()">Continue with Google</button>
+
+        <p class="bottom-text">
+          Already have an account? <a href="rc-login.html"><strong>Log in</strong></a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/rc-register.js"></script>
+</body>
+</html>

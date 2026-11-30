@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking History - Ruang Cukur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/rc-history.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="rc-home.html" class="brand">Ruang Cukur</a>
+      <nav class="nav-links">
+        <a href="rc-home.html">Home</a>
+        <a href="rc-services.html">Services</a>
+        <a href="rc-booking.html">Booking</a>
+        <a href="rc-history.html" class="active">My Account</a>
+      </nav>
+      <a href="rc-profile.html" class="profile-icon" title="My Profile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M5 20c0-3.8 3.1-7 7-7s7 3.2 7 7"></path>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <section class="page-header container">
+    <div class="header-flex">
+      <div>
+        <h1 class="display-title">BOOKING HISTORY</h1>
+        <p class="subtitle">Every cut, every slot &mdash; all in one place. Click any booking card to view receipt details.</p>
+        <p class="small-note">Bookings can't be cancelled once confirmed.</p>
+      </div>
+
+      <div class="tab-pill">
+        <a href="rc-history.html" class="tab-item active">History</a>
+        <a href="rc-profile.html" class="tab-item">Profile</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container stats-grid">
+    <div class="stat-card card-black">
+      <span class="stat-label">TOTAL BOOKINGS</span>
+      <div class="stat-value" id="statTotal">12</div>
+      <span class="stat-sub">at Ruang Cukur</span>
+    </div>
+
+    <div class="stat-card card-white">
+      <span class="stat-label">ACTIVE BOOKINGS</span>
+      <div class="stat-value" id="statActive">3</div>
+      <span class="stat-sub">waiting for you</span>
+    </div>
+
+    <div class="stat-card card-white">
+      <span class="stat-label">NEXT APPOINTMENT</span>
+      <div class="stat-value-md" id="statNextTime">Today - 10.00</div>
+      <span class="stat-sub" id="statNextDetail">with Erlan &middot; Men's Haircut &ndash; Regular</span>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="filter-bar">
+      <button type="button" class="filter-btn active" id="btn-All" onclick="filterRiwayat('All')">All &nbsp;4</button>
+      <button type="button" class="filter-btn" id="btn-Processing" onclick="filterRiwayat('Processing')">Processing &nbsp;3</button>
+      <button type="button" class="filter-btn" id="btn-Completed" onclick="filterRiwayat('Completed')">Completed &nbsp;1</button>
+    </div>
+
+    <div class="history-list" id="historyList"></div>
+  </section>
+
+  <!-- ================= POP-UP RINGKASAN PEMBELIAN ================= -->
+  <div class="modal-overlay" id="modalRingkasan" onclick="tutupModalLuar(event)">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div>
+          <span class="modal-subtitle">PURCHASE SUMMARY</span>
+          <h2 class="modal-title">BOOKING RECEIPT</h2>
+        </div>
+        <button type="button" class="btn-close-modal" onclick="tutupModalRingkasan()" title="Close">&times;</button>
+      </div>
+
+      <div class="modal-code-bar">
+        <div>
+          <span class="code-label">BOOKING ID</span>
+          <strong class="code-value" id="modKode">#RC-8401</strong>
+        </div>
+        <span class="modal-status-pill" id="modStatus">Processing</span>
+      </div>
+
+      <div class="modal-detail-list">
+        <div class="modal-row">
+          <span>Customer Name</span>
+          <strong id="modNama">Eka Fajar</strong>
+        </div>
+        <div class="modal-row">
+          <span>Phone Number</span>
+          <strong id="modTelepon">08383004202</strong>
+        </div>
+        <div class="modal-row">
+          <span>Service Package</span>
+          <strong id="modLayanan">Men's Haircut &ndash; Regular</strong>
+        </div>
+        <div class="modal-row">
+          <span>Included</span>
+          <strong id="modPaketDetail">Wash + Cut + Pomade Styling</strong>
+        </div>
+        <div class="modal-row">
+          <span>Barber</span>
+          <strong id="modBarber">Erlan</strong>
+        </div>
+        <div class="modal-row">
+          <span>Date &amp; Time</span>
+          <strong id="modJadwal">20 Sep &middot; 10.00</strong>
+        </div>
+        <div class="modal-row">
+          <span>Payment Method</span>
+          <strong id="modMetode">QRIS</strong>
+        </div>
+        <div class="modal-row">
+          <span>Payment Status</span>
+          <strong id="modStatusBayar">Paid</strong>
+        </div>
+      </div>
+
+      <div class="modal-total-row">
+        <span>Total Payment</span>
+        <strong id="modHarga">Rp 40.000</strong>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-modal-primary" id="btnModalPesanLagi" onclick="pesanLagi()">Book This Service Again</button>
+        <button type="button" class="btn-modal-secondary" onclick="tutupModalRingkasan()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <div class="footer-brand">Ruang Cukur</div>
+      <div class="footer-cols">
+        <div>
+          <div class="footer-line"></div>
+          <h4>Services</h4>
+          <p>Massage</p>
+          <p>Hairstylists</p>
+          <p>Animal Image</p>
+        </div>
+        <div>
+          <div class="footer-line"></div>
+          <h4>Contact</h4>
+          <p>info@cutzz.com</p>
+          <p>8502 Preston Rd, Inglewood</p>
+          <p>(888) 201-8727</p>
+        </div>
+        <div>
+          <div class="footer-line"></div>
+          <h4>Working Hours</h4>
+          <p>Monday–Friday: 9AM – 5PM</p>
+          <p>Saturday: 10AM – 6PM</p>
+          <p>Sunday: Closed</p>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>Copyright By Ruang Cukur</span>
+      <span>Terms &amp; Conditions &nbsp;|&nbsp; Privacy Policy</span>
+    </div>
+  </footer>
+
+  <script src="js/rc-history.js"></script>
+</body>
+</html>

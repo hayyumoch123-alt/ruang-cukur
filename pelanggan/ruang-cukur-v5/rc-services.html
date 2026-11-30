@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Services - Ruang Cukur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/rc-services.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="rc-home.html" class="brand">Ruang Cukur</a>
+      <nav class="nav-links">
+        <a href="rc-home.html">Home</a>
+        <a href="rc-services.html" class="active">Services</a>
+        <a href="rc-booking.html">Booking</a>
+        <a href="rc-history.html">My Account</a>
+      </nav>
+      <a href="rc-profile.html" class="profile-icon" title="My Profile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M5 20c0-3.8 3.1-7 7-7s7 3.2 7 7"></path>
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <section class="page-header container">
+    <h1 class="display-title">OUR SERVICES</h1>
+    <p class="subtitle">Pick a service, choose your barber, and lock in your schedule.</p>
+  </section>
+
+  <section class="container section-block">
+    <div class="row-between">
+      <h2 class="section-title">MEN'S HAIRCUT</h2>
+      <span class="note-right">Men's haircut for all ages, from kids to adults.</span>
+    </div>
+
+    <div class="pricing-grid" id="haircutList"></div>
+
+    <div class="smoothing-banner">
+      <div class="smooth-info">
+        <h3>MEN'S SMOOTHING</h3>
+        <p>
+          A hair-straightening service made for men. It smooths texture, reduces frizz and stiffness,
+          and leaves hair softer, neater and easier to style, with a natural or very sleek result.
+        </p>
+      </div>
+      <div class="smooth-action">
+        <span class="starting-label">STARTING FROM</span>
+        <div class="smooth-price">Rp 150.000</div>
+        <button class="btn-dark" onclick="pilihPaket('smoothing')">Choose Smoothing</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="container section-block">
+    <h2 class="section-title">OUR BARBERS</h2>
+    <div class="barber-grid" id="barberServiceList"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <div class="footer-brand">Ruang Cukur</div>
+      <div class="footer-cols">
+        <div>
+          <div class="footer-line"></div>
+          <h4>Services</h4>
+          <p>Massage</p>
+          <p>Hairstylists</p>
+          <p>Animal Image</p>
+        </div>
+        <div>
+          <div class="footer-line"></div>
+          <h4>Contact</h4>
+          <p>info@cutzz.com</p>
+          <p>8502 Preston Rd, Inglewood</p>
+          <p>(888) 201-8727</p>
+        </div>
+        <div>
+          <div class="footer-line"></div>
+          <h4>Working Hours</h4>
+          <p>Monday–Friday: 9AM – 5PM</p>
+          <p>Saturday: 10AM – 6PM</p>
+          <p>Sunday: Closed</p>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>Copyright By Ruang Cukur</span>
+      <span>Terms &amp; Conditions &nbsp;|&nbsp; Privacy Policy</span>
+    </div>
+  </footer>
+
+  <script src="js/rc-services.js"></script>
+</body>
+</html>

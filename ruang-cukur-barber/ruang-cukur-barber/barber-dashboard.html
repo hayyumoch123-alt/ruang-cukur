@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruang Cukur Barber – Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/barber-dashboard.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand-group">
+        <a href="barber-dashboard.html" class="brand">Ruang Cukur</a>
+        <span class="role-badge">BARBER</span>
+      </div>
+
+      <nav class="nav-links">
+        <a href="barber-dashboard.html" class="active">Dashboard</a>
+        <a href="barber-profil.html">Profil Barber</a>
+      </nav>
+
+      <a href="barber-profil.html" class="btn-profile-pill">My Profile &rarr;</a>
+    </div>
+  </header>
+
+  <main class="container main-section">
+    <div class="header-row">
+      <div>
+        <h1 class="display-title">DASHBOARD BARBER</h1>
+        <p class="subtitle">Pantau jadwal dan antrian hari ini &mdash; semua dalam satu ruang.</p>
+      </div>
+
+      <div class="tab-switcher">
+        <button type="button" class="tab-btn active" id="tabJadwal" onclick="gantiTabDashboard('jadwal')">Jadwal hari ini</button>
+        <button type="button" class="tab-btn" id="tabAntrian" onclick="gantiTabDashboard('antrian')">Antrian (5)</button>
+      </div>
+    </div>
+
+    <!-- 3 KARTU STATISTIK -->
+    <div class="stats-grid">
+      <div class="stat-card card-black">
+        <span class="stat-label">TOTAL</span>
+        <div class="stat-number" id="statTotal">12</div>
+      </div>
+
+      <div class="stat-card card-white">
+        <span class="stat-label">SELESAI</span>
+        <div class="stat-number" id="statSelesai">8</div>
+      </div>
+
+      <div class="stat-card card-white">
+        <span class="stat-label">BERJALAN</span>
+        <div class="stat-number" id="statBerjalan">1</div>
+      </div>
+    </div>
+
+    <!-- JADWAL PELAYANAN AKTIF -->
+    <div class="list-header">
+      <h2 class="section-title" id="judulDaftar">JADWAL PELAYANAN AKTIF</h2>
+      <span class="count-note" id="jumlahPelangganNote">3 pelanggan hari ini</span>
+    </div>
+
+    <div class="schedule-list" id="scheduleListContainer"></div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-content">
+      <span><strong>Ruang Cukur</strong> &middot; Panel Barber</span>
+      <span class="footer-right">Copyright By Ruang Cukur</span>
+    </div>
+  </footer>
+
+  <script src="js/barber-dashboard.js"></script>
+</body>
+</html>

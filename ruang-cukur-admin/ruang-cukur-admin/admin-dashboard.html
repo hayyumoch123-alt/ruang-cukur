@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruang Cukur Admin – Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin-dashboard.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <a href="admin-dashboard.html" class="brand-row">
+          <span class="brand-name">Ruang Cukur</span>
+          <span class="badge-admin">ADMIN</span>
+        </a>
+
+        <div class="menu-label">MENU UTAMA</div>
+        <nav class="side-nav">
+          <a href="admin-dashboard.html" class="nav-item active">
+            <span class="nav-icon">&#9638;</span>
+            <span>Dashboard</span>
+          </a>
+          <a href="admin-pelanggan.html" class="nav-item">
+            <span class="nav-icon">&#128100;</span>
+            <span>Pelanggan</span>
+          </a>
+          <a href="admin-master-laporan.html" class="nav-item">
+            <span class="nav-icon">&#128197;</span>
+            <span>Master &amp; Laporan</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-user">
+        <div class="avatar-circle light">RC</div>
+        <div>
+          <div class="user-title">Admin Ruang Cukur</div>
+          <div class="user-email">admin@ruangcukur.com</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="search-box">
+          <span class="search-icon">&#128269;</span>
+          <input type="text" id="globalSearch" placeholder="Cari pelanggan, booking, atau barber..." onkeyup="cariBookingDashboard()">
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="icon-btn" title="Notifikasi">&#128276;</button>
+          <div class="top-profile">
+            <div class="avatar-circle dark">RC</div>
+            <div>
+              <div class="top-name">Admin Ruang Cukur</div>
+              <div class="top-role">Owner</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>Dashboard</h1>
+            <p>Ringkasan aktivitas Ruang Cukur hari ini</p>
+          </div>
+          <div class="head-actions">
+            <button type="button" class="btn-outline" id="btnPeriodeDash" onclick="gantiPeriodeDash()">Hari ini</button>
+            <button type="button" class="btn-dark" onclick="bukaModalBooking()">+ Booking baru</button>
+          </div>
+        </div>
+
+        <!-- 4 KARTU STATISTIK -->
+        <div class="stats-grid-4">
+          <div class="stat-card">
+            <span class="stat-title">Booking hari ini</span>
+            <div class="stat-number" id="dashBookingHariIni">6</div>
+            <div class="stat-foot"><span class="pill-green">+2</span> dari kemarin</div>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-title">Total pelanggan</span>
+            <div class="stat-number">24</div>
+            <div class="stat-foot"><span class="pill-green">+3</span> minggu ini</div>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-title">Barber aktif</span>
+            <div class="stat-number">3</div>
+            <div class="stat-foot"><span class="pill-gray">Semua</span> siap melayani</div>
+          </div>
+
+          <div class="stat-card">
+            <span class="stat-title">Booking aktif</span>
+            <div class="stat-number" id="dashBookingAktif">18</div>
+            <div class="stat-foot"><span class="pill-green">+12%</span> dari minggu lalu</div>
+          </div>
+        </div>
+
+        <!-- GRAFIK & BARBER HARI INI -->
+        <div class="mid-grid">
+          <div class="card-panel">
+            <div class="panel-head">
+              <div>
+                <h3>Booking 7 hari terakhir</h3>
+                <p class="panel-sub" id="subGrafikBooking">Total 107 booking</p>
+              </div>
+              <div class="seg-toggle">
+                <button type="button" class="seg-btn active" id="btn7Hari" onclick="ubahGrafikHari('7')">7 hari</button>
+                <button type="button" class="seg-btn" id="btn30Hari" onclick="ubahGrafikHari('30')">30 hari</button>
+              </div>
+            </div>
+
+            <div class="bar-chart" id="chartBooking7Hari"></div>
+          </div>
+
+          <div class="card-panel">
+            <div class="panel-head">
+              <h3>Barber hari ini</h3>
+            </div>
+            <div class="barber-today-list" id="barberTodayList"></div>
+          </div>
+        </div>
+
+        <!-- MENUNGGU KONFIRMASI -->
+        <div class="card-panel">
+          <div class="panel-head">
+            <div class="title-with-badge">
+              <h3>Menunggu konfirmasi</h3>
+              <span class="pill-amber" id="badgeMenunggu">3 booking</span>
+            </div>
+            <a href="admin-pelanggan.html" class="link-muted">Lihat semua</a>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>WAKTU</th>
+                  <th>PELANGGAN</th>
+                  <th>LAYANAN</th>
+                  <th>BARBER</th>
+                  <th>STATUS</th>
+                  <th class="text-right">AKSI</th>
+                </tr>
+              </thead>
+              <tbody id="tabelMenungguBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL TAMBAH BOOKING BARU -->
+  <div class="modal-overlay" id="modalBooking">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>+ Booking Baru</h3>
+        <button type="button" class="close-btn" onclick="tutupModalBooking()">&times;</button>
+      </div>
+      <div class="form-group">
+        <label>Nama Pelanggan</label>
+        <input type="text" id="newBookNama" placeholder="Contoh: Raka Pratama">
+      </div>
+      <div class="form-group">
+        <label>Waktu</label>
+        <input type="text" id="newBookWaktu" value="13.00–14.00">
+      </div>
+      <div class="form-group">
+        <label>Layanan</label>
+        <select id="newBookLayanan">
+          <option value="Men's Haircut – Reguler">Men's Haircut – Reguler</option>
+          <option value="Men's Haircut – Premium">Men's Haircut – Premium</option>
+          <option value="Men's Haircut – Platinum">Men's Haircut – Platinum</option>
+          <option value="Men's Smoothing">Men's Smoothing</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Barber</label>
+        <select id="newBookBarber">
+          <option value="Rian Hermawan">Rian Hermawan</option>
+          <option value="Erlan Galih">Erlan Galih</option>
+        </select>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn-outline" onclick="tutupModalBooking()">Batal</button>
+        <button type="button" class="btn-dark" onclick="simpanBookingBaru()">Simpan Booking</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/admin-dashboard.js"></script>
+</body>
+</html>

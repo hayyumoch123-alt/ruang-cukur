@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruang Cukur - Home</title>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/rc-home.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="rc-home.html" class="brand">Ruang cukur</a>
+      <nav class="nav-links">
+        <a href="rc-home.html" class="active">Home</a>
+        <a href="rc-services.html">Services</a>
+        <a href="rc-booking.html">Booking</a>
+        <a href="rc-history.html">My Account</a>
+      </nav>
+      <div class="nav-auth" id="navAuth">
+        <a href="rc-register.html" class="link-signin">Sign in</a>
+        <a href="rc-login.html" class="btn-dark-sm">Login &#8599;</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero container">
+    <div class="hero-left">
+      <span class="badge-pill">PREMIUM GROOMING &middot; RUANG CUKUR</span>
+      <h1 class="display-title">CLASSIC CUTS,<br>MODERN EDGE</h1>
+      <p class="subtitle">
+        Experience premium grooming with expert barbers dedicated to sharp cuts,
+        clean fades, and a style that defines you. Walk in or book your appointment
+        for a fresh, confident look.
+      </p>
+      <div class="hero-buttons">
+        <a href="rc-booking.html" class="btn-dark">Book Appointment</a>
+        <a href="rc-services.html" class="btn-outline">View Services</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="collage-grid">
+        <img src="Collage Photo 1.png" alt="Potong Rambut 1" class="img-tall">
+        <div class="collage-stack">
+          <img src="Collage Photo 2.png" alt="Potong Rambut 2" class="img-top">
+          <img src="Collage Photo 3.png" alt="Potong Rambut 3" class="img-bottom">
+        </div>
+      </div>
+      <div class="rating-badge">&#9733; 4.9 average rating</div>
+    </div>
+  </section>
+
+  <div class="marquee-bar" id="marqueeBar"></div>
+
+  <section class="section container">
+    <h2 class="section-title">HOW IT WORKS</h2>
+    <p class="subtitle">Three simple steps from the chair to your fresh cut.</p>
+
+    <div class="steps-grid">
+      <div class="step-card card-black">
+        <div class="step-num">01</div>
+        <h3>Choose a service</h3>
+        <p>Pick from haircuts, premium packages or smoothing.</p>
+      </div>
+      <div class="step-card card-gray">
+        <div class="step-num">02</div>
+        <h3>Pick your barber</h3>
+        <p>Select the barber whose style fits you best.</p>
+      </div>
+      <div class="step-card card-gray">
+        <div class="step-num">03</div>
+        <h3>Lock your time</h3>
+        <p>Choose a day and an hour, then just show up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <h2 class="section-title">OUR PROFESSIONAL TEAM</h2>
+    <p class="subtitle">Meet the skilled barbers behind every sharp cut, clean fade and perfectly shaped beard.</p>
+    <div class="team-grid" id="teamList"></div>
+  </section>
+
+  <section class="section container">
+    <div class="section-header-row">
+      <h2 class="section-title">SERVICES</h2>
+      <a href="rc-services.html" class="view-all">View all services &rarr;</a>
+    </div>
+    <div class="service-list" id="serviceList"></div>
+  </section>
+
+  <section class="section container">
+    <h2 class="section-title text-center">WHAT OUR CLIENTS ARE SAYING</h2>
+
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-user">
+          <img src="images (11).jpg" alt="Client 1">
+          <div>
+            <strong>Campbelltown</strong>
+            <span>Jennifer Pullen</span>
+          </div>
+        </div>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>Fantastic haircut and a really friendly team. The fade was clean and exactly what I asked for.</p>
+        <div class="quote-icon">&#10078;</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-user">
+          <img src="images (10).jpg" alt="Client 2">
+          <div>
+            <strong>Macarthur</strong>
+            <span>Marcus Lee</span>
+          </div>
+        </div>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>Best barbershop in the area. Great attention to detail and a relaxed atmosphere every visit.</p>
+        <div class="quote-icon">&#10078;</div>
+      </div>
+
+      <div class="testi-card">
+        <div class="testi-user">
+          <img src="images (9).jpg" alt="Client 3">
+          <div>
+            <strong>Narellan</strong>
+            <span>Daniel Brooks</span>
+          </div>
+        </div>
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>I felt confident walking out. The beard trim and styling were spot on, highly recommended.</p>
+        <div class="quote-icon">&#10078;</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container">
+    <div class="cta-banner">
+      <div class="cta-text">
+        <h2>READY FOR A<br>FRESH CUT?</h2>
+        <p>No queue, no waiting around. Just pick your slot.</p>
+      </div>
+      <a href="rc-booking.html" class="btn-white">Book Appointment</a>
+      <div class="cta-stripes"></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-top">
+      <div class="footer-brand">Ruang cukur</div>
+      <div class="footer-cols">
+        <div>
+          <div class="footer-line"></div>
+          <h4>Services</h4>
+          <p>Massage</p>
+          <p>Hairstylists</p>
+          <p>Animal Image</p>
+        </div>
+        <div>
+          <div class="footer-line"></div>
+          <h4>Contact</h4>
+          <p>info@cutzz.com</p>
+          <p>8502 Preston Rd, Inglewood</p>
+          <p>(888) 201-8727</p>
+        </div>
+        <div>
+          <div class="footer-line"></div>
+          <h4>Working Hours</h4>
+          <p>Monday–Friday: 9AM – 5PM</p>
+          <p>Saturday: 10AM – 6PM</p>
+          <p>Sunday: Closed</p>
+        </div>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>Copyright By Ruang Cukur</span>
+      <span>Terms &amp; Conditions &nbsp;|&nbsp; Privacy Policy</span>
+    </div>
+  </footer>
+
+  <script src="js/rc-home.js"></script>
+</body>
+</html>
